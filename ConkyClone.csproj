@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- x64 keeps the SetWindowLongPtr / native Lua bits unambiguous. -->
+    <Platforms>x64</Platforms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- NLua pulls in the native KeraLua runtime automatically.
+         If this exact version ever fails to restore, just run:
+           dotnet add package NLua
+         to grab whatever the current latest is. -->
+    <PackageReference Include="NLua" Version="1.7.3" />
+
+    <!-- Uncomment later for temps / fan speeds / voltages / per-GPU stats.
+         This is the maintained fork of Open Hardware Monitor.
+    <PackageReference Include="LibreHardwareMonitorLib" Version="0.9.4" />
+    -->
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="conky.lua">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
